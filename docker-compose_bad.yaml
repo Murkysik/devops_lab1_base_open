@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: app
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+    user: "0:0"
+    privileged: true
+  app:
+    build: 
+       context: .
+       dockerfile: Dockerfile_good
+    environment:
+      DATABASE_URL: postgresql+psycopg2://app:app@db:5432/app
+      FLASK_ENV: development
+    depends_on:
+      - db
+    ports:
+      - "8000:8000"
